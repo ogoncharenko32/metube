@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: metube
+  namespace: metube
+
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: MeTube
+    gethomepage.dev/group: Media
+    gethomepage.dev/icon: metube.png
+    gethomepage.dev/description: YouTube downloader
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: metube.my.network
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: metube
+                port:
+                  name: http
