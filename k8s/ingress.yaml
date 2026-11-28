@@ -5,7 +5,7 @@ metadata:
   namespace: metube
 
   annotations:
-    gethomepage.dev/enabled: "true"
+    gethomepage.dev/enabled: "false"
     gethomepage.dev/name: MeTube
     gethomepage.dev/group: Media
     gethomepage.dev/icon: metube.png
@@ -15,7 +15,7 @@ spec:
   ingressClassName: traefik
 
   rules:
-    - host: metube.my.network
+    - host: metube.home.arpa
       http:
         paths:
           - path: /
